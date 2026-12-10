@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>AKI's bot — Rule-based Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="chatbot.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="chat-shell" aria-label="AKI's bot chatbot">
+      <header class="chat-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AKI</div>
+          <div>
+            <h1>AKI's bot</h1>
+            <p class="subtitle">A little conversation goes a long way</p>
+          </div>
+        </div>
+        <div class="online-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Ready to chat
+        </div>
+      </header>
+
+      <section class="conversation" aria-label="Conversation">
+        <div class="welcome-card">
+          <span class="welcome-icon" aria-hidden="true">✦</span>
+          <h2>Hello there!</h2>
+          <p>I’m AKI’s bot, a friendly rule-based chatbot. Ask me something or choose a suggestion below.</p>
+          <div class="suggestions" aria-label="Suggested messages">
+            <button class="suggestion" type="button" data-message="How are you?">How are you?</button>
+            <button class="suggestion" type="button" data-message="What is generative AI?">What is GenAI?</button>
+            <button class="suggestion" type="button" data-message="Explain RAG">Explain RAG</button>
+          </div>
+        </div>
+
+        <ol class="message-list" id="message-list" aria-live="polite" aria-relevant="additions"></ol>
+        <div class="conversation-end" id="conversation-end"></div>
+      </section>
+
+      <form class="composer" id="chat-form" autocomplete="off">
+        <label class="sr-only" for="message-input">Your message</label>
+        <input
+          id="message-input"
+          name="message"
+          type="text"
+          maxlength="500"
+          placeholder="Write a message..."
+          aria-describedby="input-hint"
+          required
+        >
+        <span class="sr-only" id="input-hint">Press Enter or select Send to chat.</span>
+        <button class="send-button" type="submit" aria-label="Send message">
+          <span>Send</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <footer class="chat-footer">Simple, private, and always free.</footer>
+    </main>
+  </body>
+</html>
